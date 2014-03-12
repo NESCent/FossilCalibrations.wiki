@@ -8,18 +8,18 @@ The working group, with scientists who have expertise in both molecular phylogen
 ## Data entry
 Data entry supports the structured data associated with PE fossil calibration papers. At this point, authors will not be entering the data. PE editors will be doing the data entry and therefore data entry requires a login.  
 
-Specimen information
-Age
+### Data model
+The data model includes information about the publication, node name, minimum and maximum age of the node, fossils used to date the node and a definition of the node.  
 
-### Calibration placement
-Part of the submission is defining the phylogenetic position (node) of the fossil calibration. The phylogenetic placement page describes the design and implementation of this feature. 
+The [[phylogenetic placement|Phylogenetic-placement]] page describes the design and implementation of this node definition feature. 
 
 ## Search
 ### Graphical interface
 The database supports multiple types of search:
+
 * full-text search via a google-type text box on the main page
-* browsing via a (modified) NCBI taxonomy: http://fossils.ibang.com/Browse.php?SimpleSearch=
-* advanced search by taxa, age, time, etc: http://fossils.ibang.com/search.php?SimpleSearch=
+* browsing via a (modified) NCBI taxonomy: [Browse](http://fossils.ibang.com/Browse.php?SimpleSearch=)
+* advanced search by taxa, age, time, etc: [Search](http://fossils.ibang.com/search.php?SimpleSearch=)
 
 ### APIs
 The database does not currently support programmatic access, but this is planned for 2104.
@@ -31,5 +31,5 @@ The database does not currently support programmatic access, but this is planned
 ## Prototype
 There is a prototype of the database: http://fossils.ibang.com/
 
-In early 2014, We are in the process of migrating the database to PE.
+In early 2014, we are in the process of migrating the database to [PE](http://palaeo-electronica.org/).
  
