@@ -43,6 +43,14 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 
 - PHP configuration tweaks
   - `session.auto_start = 1`
+  - tweaks to `my.cnf`
+```conf
+    [mysqld]
+     ...
+    # DEFAULT: thread_stack = 192K
+    ## jimA: boosting this to support recursion in FCD!
+    thread_stack = 1920K
+```
 
 #### Quick test
 
@@ -86,6 +94,7 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 
 
 ## Site monitoring and administration
+- start and stop the servers
 - start automatically on (re)boot
 - include phpmyadmin?
 - monitoring tools?
