@@ -5,17 +5,85 @@ _TODO: Discuss XAMPP (+ security lockdown) as an easier alternative?_
 ## System requirements for the application server
 
 The FCD website is not expected to see heavy traffic, but some of the database operations (esp. taxonomic search queries) are demanding. The current development server has these specs, which should serve as a minimum for system requirements:
-- RAM: 
-- disk space: 
-- OS/version: 
-- port and firewall settings: 
+- 1024MB RAM
+- 1024MB VSwap
+- 4 CPU Core Access
+- 150GB SSD-Cached HDD Space
+- 1Gbps Port
+- 3000GB Bandwidth
+- OS/version: CentOS 5 32-bit
 
 #### Quick test
 
 ## Apache webserver
-- version
-- configuration
-- ports and SSL
+- version 2.2.3 (this should not be too precise)
+```bash
+# apachectl -v
+Server version: Apache/2.2.3
+```
+- ports and SSL (typical webserver, firewall **must** allow access on port :80 and :443)
+- configuration (typical modules, far more than we need but possibly useful for troubleshooting):
+```bash
+# apachectl -M
+Loaded Modules:
+ core_module (static)
+ mpm_prefork_module (static)
+ http_module (static)
+ so_module (static)
+ auth_basic_module (shared)
+ auth_digest_module (shared)
+ authn_file_module (shared)
+ authn_alias_module (shared)
+ authn_anon_module (shared)
+ authn_dbm_module (shared)
+ authn_default_module (shared)
+ authz_host_module (shared)
+ authz_user_module (shared)
+ authz_owner_module (shared)
+ authz_groupfile_module (shared)
+ authz_dbm_module (shared)
+ authz_default_module (shared)
+ ldap_module (shared)
+ authnz_ldap_module (shared)
+ include_module (shared)
+ log_config_module (shared)
+ logio_module (shared)
+ env_module (shared)
+ ext_filter_module (shared)
+ mime_magic_module (shared)
+ expires_module (shared)
+ deflate_module (shared)
+ headers_module (shared)
+ usertrack_module (shared)
+ setenvif_module (shared)
+ mime_module (shared)
+ dav_module (shared)
+ status_module (shared)
+ autoindex_module (shared)
+ info_module (shared)
+ dav_fs_module (shared)
+ vhost_alias_module (shared)
+ negotiation_module (shared)
+ dir_module (shared)
+ actions_module (shared)
+ speling_module (shared)
+ userdir_module (shared)
+ alias_module (shared)
+ rewrite_module (shared)
+ proxy_module (shared)
+ proxy_balancer_module (shared)
+ proxy_ftp_module (shared)
+ proxy_http_module (shared)
+ proxy_connect_module (shared)
+ cache_module (shared)
+ suexec_module (shared)
+ disk_cache_module (shared)
+ file_cache_module (shared)
+ mem_cache_module (shared)
+ cgi_module (shared)
+ version_module (shared)
+ proxy_ajp_module (shared)
+```
 
 #### Quick test
 
