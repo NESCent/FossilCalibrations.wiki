@@ -116,9 +116,7 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
 ## Support for HTTPS and secure logins
 - secure a domain name and set up DNS
 - create and install SSL certificates (possibly self-signed, if only admin users use HTTPS)
-- configure apache to support SSL on standard port
-
-#### Quick test
+- configure apache to support SSL on (standard) port 443
 
 ## MySQL database
 - version: MySQL v 5.0.7 [client version: mysqlnd 5.0.7-dev] _[TODO: confirm on current machine]_
@@ -130,7 +128,9 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
 
 _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would allow us to search all text in calibration records. Currently we search a wide variety of metadata, which works well enough._
 
-#### Quick test
+```bash
+# TODO: Quick tests using the mysql command-line client?
+```
 
 
 ## PHP
@@ -146,7 +146,9 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
     thread_stack = 1920K
  ```
 
-#### Quick test
+```bash
+# TODO: Quick tests using a web browser?
+```
 
 ## Setting up the FCD website
 - install files in proper location
@@ -199,6 +201,3 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 - responding to email and contact forms (new/shared mailbox?)
 - using the site's "broadcast message" feature
 - periodic updates to NCBI taxonomy
-
-#### Quick test
-
