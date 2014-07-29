@@ -1,15 +1,9 @@
-Here are general instructions for deploying the **Fossil Calibrations** website and database...
-```bash
-# ...with brief command-line tests for most steps
-```
+Here are general instructions for deploying the **Fossil Calibrations** website and database, with brief ```command-line tests``` to validate the results of many steps. _Note that the tests below use **fossils.mysite.com** for the public domain name, and **167.88.120.104** for the server's IP address. Please substitute your own values here!_
 
-_TODO: Discuss XAMPP (+ security lockdown) as an easier alternative?_
+## System requirements for the server
 
-## System requirements for the webserver
-
-The FCD website is not expected to see heavy traffic, but some of the database operations (esp. taxonomic search queries) are demanding. The current development server has these specs, which should serve as a minimum for system requirements:
-- 1024MB RAM
-- 1024MB VSwap
+The FCD website is a small system, so we use a single server for the website files and database. It's not expected to see heavy traffic, but some of the database operations (esp. taxonomic search queries) are demanding. The current development server has these specs, which should serve as a minimum for system requirements:
+- 1024MB RAM + 1024MB VSwap
  ```bash
  $ free -m
               total       used       free     shared    buffers     cached
@@ -18,8 +12,8 @@ The FCD website is not expected to see heavy traffic, but some of the database o
  Swap:         1024          0       1024
  ```
 
-- 4 CPU Core Access (may not be fully used)
-- 150GB SSD-Cached HDD Space
+- 4 CPU Core Access (may not be fully utilized)
+- 150GB SSD-Cached HDD Space (or a fast hard drive)
 - 1Gbps Port
 - 3000GB Bandwidth
 - OS/version: CentOS 5 32-bit
@@ -28,11 +22,13 @@ The FCD website is not expected to see heavy traffic, but some of the database o
  CentOS release 5.10 (Final)
  
  $ uname -a
- Linux fossils.ibang.com 2.6.32-042stab090.5 #1 SMP Sat Jun 21 00:15:09 MSK 2014 i686 i686 i386 GNU/Linux
+ Linux fossils.mysite.com 2.6.32-042stab090.5 #1 SMP Sat Jun 21 00:15:09 MSK 2014 i686 i686 i386 GNU/Linux
  ```
 
+In our development machines, we've used [XAMPP](https://www.apachefriends.org/index.html) to quickly install Apache + MySQL + PHP, but the components can also be installed piecemeal using the preferred package-management system for your server's OS. _Note: If you do opt to use XAMPP, please [follow their recommendations to lock it down](https://www.apachefriends.org/faq_linux.html), as its default settings are highly insecure!_
+
 ## Apache webserver
-- version 2.2.3 (this should not be too precise)
+- version 2.2.3 (this need not be exact)
  ```bash
  $ apachectl -v
  Server version: Apache/2.2.3
@@ -101,14 +97,25 @@ The FCD website is not expected to see heavy traffic, but some of the database o
    proxy_ajp_module (shared)
  ```
 
-- ports and SSL (typical webserver, firewall **must** allow access on port :80 and :443)
+- ports and SSL (typical webserver, firewall **must** allow outside access to port :80 and :443)
+ ```bash
+ # Use telnet from an *external* machine to verify that firewall and DNS are correct. 
+ # Test for normal web traffic on port :80
+ 
+ $ telnet fossils.mysite.com 80
+ Trying 167.88.120.104...
+ Connected to fossils.mysite.com.
 
-#### Quick test
+ # Test again for secure (HTTPS) requests on port :443
 
+ $ telnet fossils.mysite.com 443
+ Trying 167.88.120.104...
+ Connected to fossils.mysite.com.
+ ```
 
 ## Support for HTTPS and secure logins
 - secure a domain name and set up DNS
-- create and install certs (possibly self-signed, if just for admin users)
+- create and install SSL certificates (possibly self-signed, if only admin users use HTTPS)
 - configure apache to support SSL on standard port
 
 #### Quick test
@@ -147,16 +154,16 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 - configure apache to recognize and serve the site
   -  Force HTTPS for some pages
      YES, see these URLs to experience the bounce to HTTPS:
-      - http://fossils.ibang.com/protected/addpub.php
-      - https://fossils.ibang.com:643/protected/addpub.php
+      - http://fossils.mysite.com/protected/addpub.php
+      - https://fossils.mysite.com:643/protected/addpub.php
   - Edit these files (not in git!) for security and Apache config
       - /opt/lampp/etc/httpd.conf      // un-comment the Include statement for vhosts.conf below
-      - /opt/lampp/etc/extra/httpd-vhosts.conf  // add entry for vhost fossils.ibang.com
+      - /opt/lampp/etc/extra/httpd-vhosts.conf  // add entry for vhost fossils.mysite.com
       - /opt/lampp/etc/extra/httpd-ssl.conf     // modify vhost info for _default_:443
   - Modify iptables (in webmin control panel: Networking > Linux Firewall)
     ```bash
     ... in the main Packet Filtering table:
-    Accept :: If protocol is TCP and input interface is eth0 and destination port is 643 :: secure browsing to VE 106 (fossils.ibang.com)
+    Accept :: If protocol is TCP and input interface is eth0 and destination port is 643 :: secure browsing to VE 106 (fossils.mysite.com)
     ... in the NAT table:
     Destination NAT :: If protocol is TCP and source and destination ports are 643 :: forward HTTPS on port 643 to VE106:443
     ```
@@ -186,7 +193,7 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 - include phpmyadmin?
 - monitoring tools?
 - where to find error logs (OLD locations in Xampp installation):
-  - /opt/lampp/var/mysql/fossils.ibang.com.err
+  - /opt/lampp/var/mysql/fossils.mysite.com.err
   - /opt/lampp/var/mysql/fossils.log
   - /opt/lampp/var/mysql/fossils-slow.log
 - responding to email and contact forms (new/shared mailbox?)
@@ -194,3 +201,4 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 - periodic updates to NCBI taxonomy
 
 #### Quick test
+
