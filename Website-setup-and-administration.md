@@ -162,8 +162,8 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
   - more recent versions of MySQL may also need a custom value for [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth), if the default behavior is to suppress recursion of stored procedures
 
 - installing the latest database
-  - schema, logic and stored procedures
-  - latest FCD data
+  (This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site.)
+  NOTE that moving the (critical) FCD stored procedures will require [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)
 
 _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would allow us to search all text in calibration records. Currently we search a wide variety of metadata, which works well enough._
 
@@ -191,17 +191,17 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 - install files in proper location
 - adjust paths or credentials to db
 - configure apache to recognize and serve the site
-  -  Force HTTPS for some pages
-     YES, see these URLs to experience the bounce to HTTPS:
-      - http://fossils.mysite.com/protected/addpub.php
-      - https://fossils.mysite.com:643/protected/addpub.php
-  - Modify iptables (in webmin control panel: Networking > Linux Firewall)
+  - modify iptables (in webmin control panel: Networking > Linux Firewall)
     ```bash
     ... in the main Packet Filtering table:
     Accept :: If protocol is TCP and input interface is eth0 and destination port is 643 :: secure browsing to VE 106 (fossils.mysite.com)
     ... in the NAT table:
     Destination NAT :: If protocol is TCP and source and destination ports are 643 :: forward HTTPS on port 643 to VE106:443
     ```
+  - Note that we force some pages to HTTPS (this should be handled automatically in PHP):
+     See these URLs to experience the bounce to HTTPS:
+      - http://fossils.mysite.com/protected/addpub.php
+      - https://fossils.mysite.com:643/protected/addpub.php
 
 #### Quick test
 - Test all site features (with old data, if necessary)
