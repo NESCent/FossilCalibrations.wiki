@@ -127,9 +127,8 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
  Server version: 5.5.8 Source distribution
  ```
 
-- location
-- configuration tweaks
-  - tweaks to `my.cnf`
+- configuration tweaks, e.g. in `mysql/my.cnf`
+  - [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack) to support heavy recursion in FCD's stored procedures
  ```conf
     [mysqld]
      ...
@@ -137,6 +136,7 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
     ## jimA: boosting this to support recursion in FCD!
     thread_stack = 1920K
  ```
+  - more recent versions of MySQL may also need a custom value for [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth), if the default behavior is to suppress recursion of stored procedures
 
 - installing the latest database
   - schema, logic and stored procedures
