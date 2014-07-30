@@ -44,6 +44,7 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
  </VirtualHost>
  ```
 
+- un-comment the `Include` statement to use vhosts (if needed) in `httpd.conf`
 - add VirtualHost directive for secure (HTTPS) traffic
  ```bash
  <VirtualHost _default_:443>
@@ -138,7 +139,7 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
 ## Support for HTTPS and secure logins
 - secure a domain name and set up DNS
 - create and install SSL certificates (possibly self-signed, if only admin users use HTTPS)
-- configure apache to support SSL on (standard) port 443
+- configure apache to support SSL on (standard) port 443; see [**Apache webserver**](#apache-webserver) above
 
 ## MySQL database
 - version: MySQL v 5.5
@@ -172,7 +173,7 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 
 
 ## PHP
-- version: 5.3
+- version: 5.3 (or newer is probably fine)
  ```bash
  # NOTE that this checks the version inside a XAMPP installation
  $ /opt/lampp/bin/php -v
@@ -181,12 +182,10 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
  Zend Engine v2.3.0, Copyright (c) 1998-2010 Zend Technologies
  ```
 
-- PHP configuration tweaks
-  - `session.auto_start = 1`
-
-```bash
-# TODO: Quick tests using a web browser?
-```
+- enable automatic session (re)init for each request in `php.ini`:
+  ```config
+  session.auto_start = 1
+  ```
 
 ## Setting up the FCD website
 - install files in proper location
