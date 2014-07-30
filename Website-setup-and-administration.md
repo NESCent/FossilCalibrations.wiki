@@ -34,7 +34,29 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
  Server version: Apache/2.2.3
  ```
 
-- configuration (typical modules, far more than we need but possibly useful for troubleshooting):
+- add VirtualHost directive for normal traffic
+ ```bash
+ <VirtualHost *:80> 
+     ServerAdmin admin@mysite.com 
+     DocumentRoot /opt/lampp/htdocs/fossil-calibration 
+     # Note that location is typical for a XAMPP setup
+     ServerName fossils.mysite.com  
+ </VirtualHost>
+ ```
+
+- add VirtualHost directive for secure (HTTPS) traffic
+ ```bash
+ <VirtualHost _default_:443>
+    # General setup for the virtual host
+    DocumentRoot "/opt/lampp/htdocs/fossil-calibration"
+    # Note that location is typical for a XAMPP setup
+    ServerName fossils.mysite.com:443
+    ServerAdmin admin@mysite.com
+    ErrorLog /opt/lampp/logs/error_log
+    # ... etc. ...
+ ```
+
+- installed modules on dev server (far more than we need but possibly useful for troubleshooting):
  ```bash
  $ apachectl -M
  Loaded Modules:
