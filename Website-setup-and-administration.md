@@ -203,12 +203,6 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
     Destination NAT :: If protocol is TCP and source and destination ports are 643 :: forward HTTPS on port 643 to VE106:443
     ```
 
-  - Edit these files (not in git!) for security and Apache config
-      - /opt/lampp/etc/httpd.conf      // un-comment the Include statement for vhosts.conf below
-      - /opt/lampp/etc/extra/httpd-vhosts.conf  // add entry for vhost fossils.mysite.com
-      - /opt/lampp/etc/extra/httpd-ssl.conf     // modify vhost info for _default_:443
-
-
 #### Quick test
 - Test all site features (with old data, if necessary)
     - browsing/search studies
