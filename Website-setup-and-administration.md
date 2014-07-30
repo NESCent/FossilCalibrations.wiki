@@ -119,9 +119,25 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
 - configure apache to support SSL on (standard) port 443
 
 ## MySQL database
-- version: MySQL v 5.0.7 [client version: mysqlnd 5.0.7-dev] _[TODO: confirm on current machine]_
+- version: MySQL v 5.5
+ ```bash
+ # NOTE that this checks the version inside a XAMPP installation
+ $ /opt/lampp/bin/mysql -u mysql -v
+ ...
+ Server version: 5.5.8 Source distribution
+ ```
+
 - location
 - configuration tweaks
+  - tweaks to `my.cnf`
+ ```conf
+    [mysqld]
+     ...
+    # DEFAULT: thread_stack = 192K
+    ## jimA: boosting this to support recursion in FCD!
+    thread_stack = 1920K
+ ```
+
 - installing the latest database
   - schema, logic and stored procedures
   - latest FCD data
@@ -134,17 +150,17 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
 
 
 ## PHP
+- version: 5.3
+ ```bash
+ # NOTE that this checks the version inside a XAMPP installation
+ $ /opt/lampp/bin/php -v
+ PHP 5.3.5 (cli) (built: Jan  7 2011 10:03:34)
+ Copyright (c) 1997-2010 The PHP Group
+ Zend Engine v2.3.0, Copyright (c) 1998-2010 Zend Technologies
+ ```
 
 - PHP configuration tweaks
   - `session.auto_start = 1`
-  - tweaks to `my.cnf`
- ```conf
-    [mysqld]
-     ...
-    # DEFAULT: thread_stack = 192K
-    ## jimA: boosting this to support recursion in FCD!
-    thread_stack = 1920K
- ```
 
 ```bash
 # TODO: Quick tests using a web browser?
@@ -158,10 +174,6 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
      YES, see these URLs to experience the bounce to HTTPS:
       - http://fossils.mysite.com/protected/addpub.php
       - https://fossils.mysite.com:643/protected/addpub.php
-  - Edit these files (not in git!) for security and Apache config
-      - /opt/lampp/etc/httpd.conf      // un-comment the Include statement for vhosts.conf below
-      - /opt/lampp/etc/extra/httpd-vhosts.conf  // add entry for vhost fossils.mysite.com
-      - /opt/lampp/etc/extra/httpd-ssl.conf     // modify vhost info for _default_:443
   - Modify iptables (in webmin control panel: Networking > Linux Firewall)
     ```bash
     ... in the main Packet Filtering table:
@@ -169,6 +181,12 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
     ... in the NAT table:
     Destination NAT :: If protocol is TCP and source and destination ports are 643 :: forward HTTPS on port 643 to VE106:443
     ```
+
+  - Edit these files (not in git!) for security and Apache config
+      - /opt/lampp/etc/httpd.conf      // un-comment the Include statement for vhosts.conf below
+      - /opt/lampp/etc/extra/httpd-vhosts.conf  // add entry for vhost fossils.mysite.com
+      - /opt/lampp/etc/extra/httpd-ssl.conf     // modify vhost info for _default_:443
+
 
 #### Quick test
 - Test all site features (with old data, if necessary)
