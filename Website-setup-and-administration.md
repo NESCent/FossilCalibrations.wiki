@@ -122,7 +122,7 @@ In our development machines, we've used [XAMPP](https://www.apachefriends.org/in
 - version: MySQL v 5.5
  ```bash
  # NOTE that this checks the version inside a XAMPP installation
- $ /opt/lampp/bin/mysql -u mysql -v
+ $ /opt/lampp/bin/mysql -u mysql -V
  ...
  Server version: 5.5.8 Source distribution
  ```
