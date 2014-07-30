@@ -188,7 +188,14 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
   ```
 
 ## Setting up the FCD website
-- install files in proper location
+- install git client on the new server, if it's not there already
+- install files (clone [FCD repo](https://github.com/NESCent/FossilCalibrations)) into a sensible location
+  - typically, this is in `htdocs` or wherever your apache server expects to find site docs
+  - for example, in our XAMPP setup this was `/opt/lampp/htdocs/fossil-calibration`
+- create `Site.conf` with sensitive information (adapt `Site.conf.EXAMPLE` in the site root)
+  - add real username and password
+  - replace any dummy values from `Site.conf.EXAMPLE' that include 'REPLACE' or 'EXAMPLE'
+  - see latest dev server (or contact developers) for current FCD usernames and passwords
 - adjust paths or credentials to db
 - configure apache to recognize and serve the site
   - modify iptables (in webmin control panel: Networking > Linux Firewall)
@@ -198,6 +205,7 @@ _Note that MySQL v5.6 introduced full-text search for InnoDB tables, which would
     ... in the NAT table:
     Destination NAT :: If protocol is TCP and source and destination ports are 643 :: forward HTTPS on port 643 to VE106:443
     ```
+
   - Note that we force some pages to HTTPS (this should be handled automatically in PHP):
      See these URLs to experience the bounce to HTTPS:
       - http://fossils.mysite.com/protected/addpub.php
