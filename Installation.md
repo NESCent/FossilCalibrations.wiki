@@ -51,3 +51,5 @@ Once these are in place, you'll need to:
   - Create `Site.conf` in the site root, from `Site.conf.EXAMPLE`.
   - Add usernames and passwords for MySQL and privileged website users.
   - Replace any dummy values that include 'REPLACE' or 'EXAMPLE'.
+
+9. Once all processes have been (re)started, the site should now be available at the expected address.
