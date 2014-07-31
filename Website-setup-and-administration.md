@@ -1,3 +1,6 @@
+
+# NOTE: This page is superceded by the (much more concise) [[Installation]] page in this wiki, and will be removed shortly.
+
 Here are general instructions for deploying the **Fossil Calibrations** website and database, with brief ```command-line tests``` to validate the results of many steps. _Note that the tests below use **fossils.mysite.com** for the public domain name, and **167.88.120.104** for the server's IP address. Please substitute your own values here!_
 
 ## System requirements for the server
