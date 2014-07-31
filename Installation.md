@@ -9,38 +9,45 @@ These should be considered _minimum_ versions in all cases. Newer versions shoul
 
 Once these are in place, you'll need to:
 
-X. Secure a domain name and install a matching SSL cert (possibly self-signed, for admins only)
+1. Secure a domain name and install a matching SSL cert (possibly self-signed) for admin access.
 
-X. Clone the [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) repository
-```bash
-cd /path/to/local
-git clone git@github.com:NESCent/FossilCalibrations.git
-```
+2. Clone the [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) repository.
+ ```bash
+ cd /path/to/local
+ git clone git@github.com:NESCent/FossilCalibrations.git
+ ```
 
-X. Configure Apache to read the website from the *root folder* of the local repo
-```bash
-<VirtualHost *:80> 
-   ServerAdmin admin@mysite.com 
-   DocumentRoot /path/to/local/FossilCalibrations 
-   ServerName fossils.mysite.com  
-</VirtualHost>
-```
+3. Configure Apache to read the website from the *root folder* of the local repo.
+ ```bash
+ <VirtualHost *:80> 
+    ServerAdmin admin@mysite.com 
+    DocumentRoot /path/to/local/FossilCalibrations 
+    ServerName fossils.mysite.com  
+ </VirtualHost>
+ ```
 
-X. Configure Apache to support secure (HTTPS) access to the website
-```bash
-<VirtualHost _default_:443>
-  DocumentRoot "/opt/lampp/htdocs/fossil-calibration"
-  ServerName fossils.mysite.com:443
-  ...
-```
+4. Configure Apache to support secure admin access via HTTPS.
+ ```bash
+ <VirtualHost _default_:443>
+    DocumentRoot "/opt/lampp/htdocs/fossil-calibration"
+    ServerName fossils.mysite.com:443
+    ...
+ ```
 
-X. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack), and possibly [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth) in more recent versions.
-```config
-[mysqld]
-thread_stack = 1920K
-```
+5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack), and possibly [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth) in more recent versions.
+ ```config
+ [mysqld]
+ thread_stack = 1920K
+ ```
 
-X. Configure PHP to support automatic session init for each request
-```config
-session.auto_start = 1
-```
+6. Install the latest FCD database. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
+
+7. Configure PHP to support automatic session init for each request.
+ ```config
+ session.auto_start = 1
+ ```
+
+8. Configure PHP with sensitive information.
+  - Create `Site.conf` in the site root, from `Site.conf.EXAMPLE`.
+  - Add usernames and passwords for MySQL and privileged website users.
+  - Replace any dummy values that include 'REPLACE' or 'EXAMPLE'.
