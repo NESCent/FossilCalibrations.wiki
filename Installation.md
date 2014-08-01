@@ -42,9 +42,10 @@ Once these are in place, you'll need to:
 
 6. Install the latest FCD database. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
 
-7. Configure PHP to support automatic session init for each request.
+7. Configure PHP to support automatic session init for each request and enable short tags.
  ```config
  session.auto_start = 1
+ short_open_tag = On
  ```
 
 8. Configure PHP with sensitive information.
