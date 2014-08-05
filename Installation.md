@@ -11,7 +11,7 @@ Once these are in place, you'll need to:
 
 1. Secure a domain name and install a matching SSL cert (possibly self-signed) for admin access.
 
-2. Clone the [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) repository.
+2. Clone the [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) repository. (I'm using `/path/to/local/` in these examples, but you should replace this in all steps with something more sensible.)
  ```bash
  cd /path/to/local
  git clone git@github.com:NESCent/FossilCalibrations.git
@@ -29,7 +29,7 @@ Once these are in place, you'll need to:
 4. Configure Apache to support secure admin access via HTTPS. (This might be done in `/etc/httpd/conf.d/` or `/etc/apache2/httpd.conf` or `/etc/apache2/extras/httpd-ssl.conf`, depending on the apache version and your preferred layout.)
  ```bash
  <VirtualHost _default_:443>
-    DocumentRoot "/opt/lampp/htdocs/fossil-calibration"
+    DocumentRoot /path/to/local/FossilCalibrations
     ServerName fossils.mysite.com:443
     ...
  ```
@@ -40,7 +40,9 @@ Once these are in place, you'll need to:
  thread_stack = 1920K
  ```
 
-6. Install the latest FCD database. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
+6. As MySQL's `root` user, install the latest FCD database as `FossilCalibration`. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
+
+_[TODO: Provide a skeleton database in the repo. This should define the structure for all tables and supporting data in some, plus the latest triggers, functions, and stored procedures.]_
 
 7. Configure PHP to support automatic session init for each request and enable short tags. (This is generally in `/etc/php.ini`, but as usual this file's location may vary.) 
  ```config
