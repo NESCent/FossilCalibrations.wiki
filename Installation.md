@@ -17,7 +17,7 @@ Once these are in place, you'll need to:
  git clone git@github.com:NESCent/FossilCalibrations.git
  ```
 
-3. Configure Apache to read the website from the *root folder* of the local repo.
+3. Configure Apache to read the website from the *root folder* of the local repo. (This can usually be done in `/etc/httpd/conf.d/` or `/etc/apache2/httpd.conf` or `/etc/apache2/extras/httpd-vhosts.conf`, depending on the apache version and your preferred layout.)
  ```bash
  <VirtualHost *:80> 
     ServerAdmin admin@mysite.com 
@@ -26,7 +26,7 @@ Once these are in place, you'll need to:
  </VirtualHost>
  ```
 
-4. Configure Apache to support secure admin access via HTTPS.
+4. Configure Apache to support secure admin access via HTTPS. (This might be done in `/etc/httpd/conf.d/` or `/etc/apache2/httpd.conf` or `/etc/apache2/extras/httpd-ssl.conf`, depending on the apache version and your preferred layout.)
  ```bash
  <VirtualHost _default_:443>
     DocumentRoot "/opt/lampp/htdocs/fossil-calibration"
@@ -34,7 +34,7 @@ Once these are in place, you'll need to:
     ...
  ```
 
-5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack), and possibly [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth) in more recent versions.
+5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack), and possibly [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth) in more recent versions. (This is usually done in `/etc/my.conf`.)
  ```config
  [mysqld]
  thread_stack = 1920K
@@ -42,7 +42,7 @@ Once these are in place, you'll need to:
 
 6. Install the latest FCD database. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
 
-7. Configure PHP to support automatic session init for each request and enable short tags.
+7. Configure PHP to support automatic session init for each request and enable short tags. (This is generally in `/etc/php.ini`, but as usual this file's location may vary.) 
  ```config
  session.auto_start = 1
  short_open_tag = On
