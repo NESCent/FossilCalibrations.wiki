@@ -56,4 +56,13 @@ _[TODO: Provide a skeleton database in the repo. This should define the structur
   - Add usernames and passwords for MySQL and privileged website users.
   - Replace any dummy values that include 'REPLACE' or 'EXAMPLE'.
 
-9. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address.
+9. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address. 
+
+10. Before users can browse or enter new calibrations, you'll need to login to the site as an administrator (using the **login** link in the site footer), then run these site maintenance tasks on the Admin Dashboard page:
+
+- **Rebuild all calibration trees**
+- **Update searchable multitree**
+- **Update calibrations-by-clade table**
+- **Update auto-complete lists**
+
+(NOTE that the final task **Upload and import NCBI taxonomy** is a placeholder. Currently these uploads must be done manually.)
