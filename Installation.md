@@ -50,9 +50,17 @@ Recursive functions also rely on [**max_sp_recursion_depth**](http://dev.mysql.c
  session.auto_start = 1
  short_open_tag = On
  ```
+While you're in this file, establish UTF-8 as the encoding throughout the site. (This matches the `META` element in `header.php`, and will help to enforce encoding in some browsers.)
+```config
+default_charset = "utf-8"
+mbstring.internal_encoding=utf-8
+mbstring.http_output=UTF-8
+mbstring.encoding_translation=On
+mbstring.func_overload=6
+```
 
 8. Configure PHP with sensitive information.
-  - Create `Site.conf` in the site root, from `Site.conf.EXAMPLE`.
+  - Copy `config.php.EXAMPLE` (in the site root) to the **parent** folder, renaming it `config.php`.
   - Add usernames and passwords for MySQL and privileged website users.
   - Replace any dummy values that include 'REPLACE' or 'EXAMPLE'.
 
