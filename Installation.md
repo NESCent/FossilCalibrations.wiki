@@ -51,13 +51,13 @@ Recursive functions also rely on [**max_sp_recursion_depth**](http://dev.mysql.c
  short_open_tag = On
  ```
 While you're in this file, establish UTF-8 as the encoding throughout the site. (This matches the `META` element in `header.php`, and will help to enforce encoding in some browsers.)
-```config
-default_charset = "utf-8"
-mbstring.internal_encoding=utf-8
-mbstring.http_output=UTF-8
-mbstring.encoding_translation=On
-mbstring.func_overload=6
-```
+ ```config
+ default_charset = "utf-8"
+ mbstring.internal_encoding=utf-8
+ mbstring.http_output=UTF-8
+ mbstring.encoding_translation=On
+ mbstring.func_overload=6
+ ```
 
 8. Configure PHP with sensitive information.
   - Copy `config.php.EXAMPLE` (in the site root) to the **parent** folder, renaming it `config.php`.
