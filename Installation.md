@@ -78,9 +78,18 @@ While you're in this file, establish UTF-8 as the encoding throughout the site. 
  RewriteRule ^(.*)$ https://%{ENV:FCD_DOMAIN}:%{ENV:FCD_SECURE_PORT}/protected/$1 [R,L]
  ```
 
-10. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address. 
+10. To put the entire site behind a login -- so that it's required even to view the home page -- use an `.htaccess` file in the web root directory. **(This is not a likely requirement after the initial site launch.)** Here's the current embargo file, which assumes an `.htpassword` file has been created with at least one user+password:
+ ```
+ AuthName "FCD EMBARGO"
+ AuthType Basic
+ AuthUserFile /var/www/.htpasswd
+ require valid-user
+ ErrorDocument 401 "The Fossil Calibration Database is not yet available for public viewing. Please check back again soon."
+ ```
 
-11. Before users can browse or enter new calibrations, you'll need to login to the site as an administrator (using the **login** link in the site footer), then run these site maintenance tasks on the Admin Dashboard page:
+11. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address. 
+
+12. Before users can browse or enter new calibrations, you'll need to login to the site as an administrator (using the **login** link in the site footer), then run these site maintenance tasks on the Admin Dashboard page:
 
 - **Rebuild all calibration trees**
 - **Update searchable multitree**
