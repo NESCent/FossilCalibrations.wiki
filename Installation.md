@@ -64,9 +64,23 @@ While you're in this file, establish UTF-8 as the encoding throughout the site. 
   - Add usernames and passwords for MySQL and privileged website users.
   - Replace any dummy values that include 'REPLACE' or 'EXAMPLE'.
 
-9. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address. 
+9. Force all administrative pages to HTTPS. All potentially sensitive pages are in the `/protected/` directory. To force requests on this path to use HTTPS, use Apache configuration or adapt the example `.htaccess` file found at `protected/.htaccess.EXAMPLE`. (This also includes code to force a login via Basic Auth, but this is no longer needed since PHP will force the user to log in before showing these admin pages.) Here's a minimal `protected/.htaccess` page used in the current dev site:
+ ```
+ # Define domain and HTTPS port for the current site setup
+ # (default port for HTTPS is 443)
+ RewriteRule .* - [E=FCD_DOMAIN:fossils.ibang.com]
+ RewriteRule .* - [E=FCD_SECURE_PORT:443]
 
-10. Before users can browse or enter new calibrations, you'll need to login to the site as an administrator (using the **login** link in the site footer), then run these site maintenance tasks on the Admin Dashboard page:
+ # Force all requests into this folder to HTTPS
+ RewriteEngine On
+ RewriteCond %{SERVER_PORT} 80
+ RewriteCond %{REQUEST_URI} protected
+ RewriteRule ^(.*)$ https://%{ENV:FCD_DOMAIN}:%{ENV:FCD_SECURE_PORT}/protected/$1 [R,L]
+ ```
+
+10. Once all processes have been (re)started, the Fossil Calibrations website should now be available at the expected address. 
+
+11. Before users can browse or enter new calibrations, you'll need to login to the site as an administrator (using the **login** link in the site footer), then run these site maintenance tasks on the Admin Dashboard page:
 
 - **Rebuild all calibration trees**
 - **Update searchable multitree**
