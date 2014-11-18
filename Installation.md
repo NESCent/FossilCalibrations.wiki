@@ -3,7 +3,7 @@ The Fossil Calibrations website is built using a typical LAMP stack (Linux, Apac
 - [CentOS](http://www.centos.org/download/) 5.10 (32-bit)
 - [Apache](http://httpd.apache.org/download.cgi) 2.2.3
 - [MySQL](http://dev.mysql.com/downloads/mysql/) 5.5.8
-- [PHP](http://php.net/downloads.php) 5.3
+- [PHP](http://php.net/downloads.php) 5.4 (Not available directly from CentOS 5/6 repos, use [ius](https://iuscommunity.org) or [remi](http://rpms.famillecollet.com).
 
 These should be considered _minimum_ versions in all cases. Newer versions should work as well or better, but may require tweaks to configuration or (rarely) source code.
 
