@@ -34,15 +34,22 @@ Once these are in place, you'll need to:
     ...
  ```
 
-5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack). (This is usually done in `/etc/my.conf`.)
+5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack) and UTF-8. (This is usually done in `/etc/my.conf`.)
  ```config
  [mysqld]
  thread_stack = 1920K
+ collation-server = utf8_unicode_ci
+ init-connect='SET NAMES utf8'
+ character-set-server = utf8
  ```
 Recursive functions also rely on [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth), but this is handled in the code for each recursive procedure. 
 
 6. As MySQL's `root` user, install the latest FCD database as `FossilCalibration`. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
 
+Note: When creating the database, be sure to use UTF8:
+```sql
+CREATE DATABASE FossilCalibration DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+```
   _[TODO: Provide a skeleton database in the repo. This should define the structure for all tables and supporting data in some, plus the latest triggers, functions, and stored procedures. This should supercede the migration scripts etc. in the repo's `db/` directory. But the dump files are super-verbose and not great for grepping or editing...]_
 
 7. Configure PHP to support automatic session init for each request and enable short tags. (This is generally in `/etc/php.ini`, but as usual this file's location may vary.) 
