@@ -103,4 +103,4 @@ While you're in this file, establish UTF-8 as the encoding throughout the site. 
 - **Update calibrations-by-clade table**
 - **Update auto-complete lists**
 
-(NOTE that the final task **Upload and import NCBI taxonomy** is a placeholder. Currently these uploads must be done manually.)
+(NOTE that the final task **Upload and import NCBI taxonomy** is a placeholder. Currently [these uploads must be done manually, in a process that expects careful review](https://github.com/NESCent/FossilCalibrations/tree/master/ncbi-update/README.md).)
