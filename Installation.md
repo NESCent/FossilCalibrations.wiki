@@ -34,15 +34,18 @@ Once these are in place, you'll need to:
     ...
  ```
 
-5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack) and UTF-8. (This is usually done in `/etc/my.conf`.)
+5. Configure MySQL to support recursive stored procedures with [**thread_stack**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_thread_stack), UTF-8, and increasing the max_allowed_packet. (This is usually done in `/etc/my.conf`.)
  ```config
  [mysqld]
  thread_stack = 1920K
  collation-server = utf8_unicode_ci
  init-connect='SET NAMES utf8'
  character-set-server = utf8
+ max_allowed_packet = 32M
  ```
-Recursive functions also rely on [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth), but this is handled in the code for each recursive procedure. 
+Recursive functions also rely on [**max_sp_recursion_depth**](http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth), but this is handled in the code for each recursive procedure.
+
+Since images are stored directly in the database, `max_allowed_packet` must be set so that the php code can insert base64-encoded versions of image files. The default for this field is too small for a 3MB PNG image.
 
 6. As MySQL's `root` user, install the latest FCD database as `FossilCalibration`. This can most easily be done using simple [dump + import operations](http://dev.mysql.com/doc/refman/5.0/en/copying-databases.html) from the latest dev site (or directly from the developers). NOTE that this database uses stored procedures extensively; moving these requires [the `--routines` option to `mysqldump`](http://dev.mysql.com/doc/refman/5.5/en/mysqldump.html#option_mysqldump_routines)!
 
@@ -65,6 +68,12 @@ While you're in this file, establish UTF-8 as the encoding throughout the site. 
  mbstring.encoding_translation=On
  mbstring.func_overload=6
  ```
+For handling file uploads, set the following values:
+```config
+post_max_size = 200M
+upload_max_filesize = 200M
+memory_limit = 1024M
+```
 
 8. Configure PHP with sensitive information.
   - Copy `config.php.EXAMPLE` (in the site root) to the **parent** folder, renaming it `config.php`.
