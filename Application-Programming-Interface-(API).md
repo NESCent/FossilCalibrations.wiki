@@ -8,6 +8,7 @@ The primary organization unit in the database is a calibration, which contains i
 
 * Database URL: http://fossilcalibrations.org
 * Source code: https://github.com/NESCent/FossilCalibrations
+* GitHub issue for feedback: https://github.com/NESCent/FossilCalibrations/issues/73
 
 Please contact [Karen Cranston](mailto:karen.cranston@nescent.org) for login information, if you have not already received this information by email
 
