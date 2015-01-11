@@ -1,6 +1,6 @@
 # Introduction to the database
 
-The NESCent working group, [Synthesizing and databasing fossil calibrations: divergence dating and beyond](http://nescent.org/science/awards_summary.php?id=259),  has developed a database of fossil calibrations for use in molecular divergence time analysis. The database is coupled to a publication stream for fossil calibration papers in [Palaeontologia Electronica](http://palaeo-electronica.org/content/). 
+The NESCent working group, [Synthesizing and databasing fossil calibrations: divergence dating and beyond](http://nescent.org/science/awards_summary.php?id=259),  has developed a database of fossil calibrations for use in molecular divergence time analysis. The database is coupled to a publication stream for fossil calibration papers in [Palaeontologia Electronica](http://palaeo-electronica.org/content/). These papers follow the best practice guidelines for justifying fossil calibrations ([Parham et al](http://dx.doi.org/10.1093/sysbio/syr107)). 
 
 The Fossil Calibrations database is nearing launch. In addition to its Web UI, we're building a simple API to provide access to calibration data in CSV and JSON formats. We're seeking feedback from potential users on how you'd like to use this API. 
 
