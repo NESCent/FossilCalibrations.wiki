@@ -40,7 +40,6 @@ Questions for potential users:
 1. How would you imagine primarily using this database?
 2. Do you prefer one of the two formats (documented parameters or CQL), and why?
 3. Do the initial search modes (age and tree position) make this a usable API? If not, why not? What are we missing?
-        /api/v1/calibrations?q="minAge > 10 and maxAge < 35”
 
-In this case, the query string would need to be URI escaped to handle spaces/quotes. Additional searches (e.g. fulltext, by publication, etc.) wouldn’t require any new URLs once they are implemented.
+You can email comments to [Karen Cranston](mailto:karen.cranston@nescent.org), or add them to this [GitHub issue](https://github.com/NESCent/FossilCalibrations/issues/73). 
 
