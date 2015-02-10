@@ -28,8 +28,6 @@ The database does not currently support programmatic access, but this is planned
 * Working group members: [Dan Ksepka](http://nescent.org/science/awards_summary.php?id=370) and [Jim Parham](http://www.ucmp.berkeley.edu/about/profile.php?lastname=Parham&firstname=Jim), [David Polly](http://geology.indiana.edu/polly/index.html)
 * NESCent Informatics: [Karen Cranston](https://github.com/kcranston) ([NESCent](http://nescent.org)) and [Jim Allman](https://github.com/jimallman)
 
-## Prototype
-There is a prototype of the database: http://fossils.ibang.com/
-
-In early 2014, we are in the process of migrating the database to [PE](http://palaeo-electronica.org/).
+## Website
+The Fossil Calibrations database is being readied for public release at http://fossilcalibrations.org/. [PE](http://palaeo-electronica.org/) is in the process of taking over hosting of the database and web-application, and release of the site is planned for early 2015.
  
