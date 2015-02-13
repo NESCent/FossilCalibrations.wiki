@@ -6,6 +6,12 @@ Installing fcdb-api on a Linux system with Apache.
 
 The Fossil Calibration Database is architected as a PHP/MySQL application. A RESTful API application has been built in JavaScript, using node.js. It connects to the same MySQL database as the PHP web application, but provides structured data in JSON and CSV formats. While this API application is not part of the PHP codebase, it can be easily configured to run on the same host and transparently handle requests to the same web server.
 
+This is accomplished by
+
+1. Installing required software (Node.js and its package manager)
+2. Configuring the fcdb-api application as an init.d service.
+3. Connecting Apache to fcdb-api using Apache's mod_proxy.
+
 ## Requirements
 
 1. [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) - for its mysql database
