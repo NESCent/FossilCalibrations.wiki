@@ -8,7 +8,7 @@ The Fossil Calibration Database is architected as a PHP/MySQL application. A RES
 
 ## Requirements
 
-1. [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) - mysql database
+1. [FossilCalibrations](https://github.com/NESCent/FossilCalibrations) - for its mysql database
 2. [node.js](http://nodejs.org) - Tested with v0.10.33.
 3. [npm](https://www.npmjs.com) - Tested with 1.3.6.
 4. A linux system that supports init.d scripts - Tested with CentOS 6.6
