@@ -104,6 +104,7 @@ To integrate with Apache, continue to the next section.
         $ sudo service httpd reload
 
 5. Verify the apache server is proxying fcdb-api successfully with curl or a web browser:
-    $ curl http://fossilcalibrations.org/api/v1/calibrations/126
-    {"id":126,"nodeName":... }
+
+        $ curl http://fossilcalibrations.org/api/v1/calibrations/126
+        {"id":126,"nodeName":... }
 
