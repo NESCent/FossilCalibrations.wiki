@@ -57,7 +57,7 @@ This is accomplished by
         EOF
 Credentials can also be placed directly in the `fcdb-api/config/config.js` file, but this is discouraged since it could easily be committed to version control.
         
-6. Place the below script in /etc/init.d/fcdb-api, updating path to pidFile, logFile, nodeApp, config, and foreverApp to suit your system. This script was based on one created with initd-forever (`initd-forever -a /data/webapps/fcdb-api/server.js -l /var/log/fcdb-api.log -n fcdb-api -f /usr/bin/forever)
+6. Place the [Example init script](Example-API-Server-Init-Script) in /etc/init.d/fcdb-api, updating path to pidFile, logFile, nodeApp, config, and foreverApp to suit your system. This script was based on one created with initd-forever (`initd-forever -a /data/webapps/fcdb-api/server.js -l /var/log/fcdb-api.log -n fcdb-api -f /usr/bin/forever`)
 
 7. Enable the init.d script with chkconfig:
 
@@ -107,4 +107,3 @@ To integrate with Apache, continue to the next section.
 
         $ curl http://fossilcalibrations.org/api/v1/calibrations/126
         {"id":126,"nodeName":... }
-
