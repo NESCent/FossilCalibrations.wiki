@@ -1,4 +1,5 @@
-```#!/bin/bash
+```
+#!/bin/bash
 ### BEGIN INIT INFO
 # Provides:          /data/webapps/fcdb-api/server.js
 # Required-Start:    $remote_fs $syslog
